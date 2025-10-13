@@ -1,5 +1,5 @@
 {
-  "name": "@klinecharts/pro",
+  "name": "@hasee_hive/klinecharts-pro",
   "version": "0.1.1",
   "description": "Financial chart built out of the box based on KLineChart.",
   "type": "module",
@@ -28,9 +28,9 @@
   "license": "Apache-2.0",
   "private": false,
   "scripts": {
-    "build-core": "tsc && vite build",
-    "build-dts": "dts-bundle-generator --no-banner true --umd-module-name klinechartspro -o dist/index.d.ts src/index.ts",
-    "build": "npm run build-core && npm run build-dts",
+    "build-core": "node init && tsc && vite build",
+    "build-dts": "node init && dts-bundle-generator --no-banner true --umd-module-name klinechartspro -o dist/index.d.ts src/index.ts",
+    "build": "node init && npm run build-core && npm run build-dts",
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
     "docs:preview": "vitepress preview docs",
@@ -60,6 +60,7 @@
   },
   "dependencies": {
     "lodash": "^4.17.21",
+    "node-fetch": "^3.3.2",
     "solid-js": "^1.6.11"
   },
   "peerDependencies": {
